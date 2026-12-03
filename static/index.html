@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>OhmSection · Sheet conductivity workbench</title>
+<link rel="stylesheet" href="/static/workbench.css">
+<script defer src="/static/workbench.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a href="/" class="identity" aria-label="OhmSection home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>OhmSection</b></a>
+  <div class="bar-description">Electrical impedance imaging</div>
+  <div class="bar-right"><span class="online"><i></i>Local workbench</span><button id="open-saved" class="bar-button" type="button">Saved results</button></div>
+</header>
+<div class="shell">
+  <aside class="rail">
+    <section class="source-block" aria-labelledby="source-label">
+      <h2 id="source-label">Acquisition</h2>
+      <p id="source-title">Opening teaching sheet…</p>
+      <p id="source-detail" class="source-note"></p>
+      <button id="open-sources" type="button" class="source-button">Change acquisition <span aria-hidden="true">↗</span></button>
+    </section>
+    <nav aria-label="Measurement workflow">
+      <h2>Measurement workflow</h2>
+      <div id="mode-nav"></div>
+    </nav>
+    <details id="supplement">
+      <summary>Instrument checks</summary>
+      <div id="extra-nav"></div>
+    </details>
+  </aside>
+  <main>
+    <div class="page-heading">
+      <div><h1 id="page-title">Sheet image</h1><p id="operation-description">Reconstruct bounded conductivity against observed electrical boundary data.</p></div>
+      <div id="origin" class="origin">Synthetic teaching acquisition</div>
+    </div>
+    <div class="grid">
+      <section id="result-panel" class="card visual" aria-label="Measurement and image">
+        <header class="visual-header"><div><h2 id="visual-title">Sheet conductance</h2><p id="visual-unit">S per square · physical survey</p></div><div id="switcher"></div></header>
+        <div id="visual-stage" class="stage"><div class="empty">Reading the original boundary observations…</div></div>
+        <div id="result-footer" class="result-footer"></div>
+      </section>
+      <aside class="side">
+        <section class="card settings">
+          <header><h2>Settings</h2><p id="option-summary">Use the original survey and contact measurements.</p></header>
+          <form id="settings-form">
+            <div id="physical-settings"></div>
+            <button id="calculate" type="submit" class="run">Calculate image</button>
+          </form>
+        </section>
+        <section class="card metrics" aria-label="Measurement checks">
+          <header><h2>Measurement checks</h2></header>
+          <div id="checks"><p>Waiting for a physical result.</p></div>
+        </section>
+      </aside>
+    </div>
+    <div id="result-detail" class="result-detail"></div>
+  </main>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="source-dialog">
+  <div class="dialog-title"><div><h2>Open an acquisition</h2><p>Choose an exact electrode ZIP or an independent teaching acquisition.</p></div><form method="dialog"><button type="submit" class="flat" aria-label="Close acquisitions">×</button></form></div>
+  <label class="upload">Import native ZIP <input id="original-file" type="file" accept=".zip,application/zip"></label>
+  <h3>Teaching originals</h3><div id="sample-list" class="sample-list"></div>
+  <h3>Retained originals</h3><div id="retained-list" class="saved-list"></div>
+</dialog>
+<dialog id="saved-dialog">
+  <div class="dialog-title"><div><h2>Saved measurements</h2><p>Open a retained report and recalculate from its original acquisition.</p></div><form method="dialog"><button type="submit" class="flat" aria-label="Close saved measurements">×</button></form></div>
+  <div id="saved-list" class="saved-list"></div>
+  <details class="options-more"><summary>Verify an evidence ZIP</summary>
+    <label>Evidence ZIP <input type="file" id="evidence-file" accept=".zip,application/zip"></label>
+    <label class="check-line"><input type="checkbox" id="replay-evidence"> Recalculate with embedded originals</label>
+    <pre id="evidence-verification"></pre>
+  </details>
+</dialog>
+<dialog id="label-dialog">
+  <div class="dialog-title"><div><h2>Save this measurement</h2><p>The saved report keeps its source identities, settings and evidence digest.</p></div><form method="dialog"><button type="submit" class="flat" aria-label="Close save form">×</button></form></div>
+  <form id="save-form"><label>Result name <input id="result-name" name="name" required maxlength="110"></label><label>Observations <textarea id="result-notes" name="notes" maxlength="1800" rows="4"></textarea></label><button type="submit" class="run">Save measurement</button></form>
+</dialog>
+</body>
+</html>

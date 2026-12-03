@@ -1,0 +1,13 @@
+name: ohmsection-262
+services:
+  workbench:
+    image: ohmsection:262
+    build: .
+    network_mode: bridge
+    init: true
+    ports:
+      - "127.0.0.1:${OHMSECTION_HOST_PORT:-20662}:8080"
+    volumes:
+      - originals:/data
+volumes:
+  originals:
