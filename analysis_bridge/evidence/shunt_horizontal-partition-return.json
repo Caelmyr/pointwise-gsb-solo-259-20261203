@@ -1,0 +1,234 @@
+{
+  "original_archive": "horizontal-original",
+  "return_archive": "horizontal-partition-return",
+  "shunt_clock_member": "horizontal-partition-return-shunt-clock.npy",
+  "actual_mixer_degrees": 20.61,
+  "frequency_hz": 593.0,
+  "reliable_pair_count": 12,
+  "minimum_required_pairs": 8,
+  "max_abs_clock_delta_s": 0.00018347501443116698,
+  "clock_tolerance_s": 0.001,
+  "shunt_resistance_ohm": 0.08,
+  "bridge_conductance_s": 1.25,
+  "in_phase_fraction": 0.7484815955854566,
+  "per_pair_fraction": [
+    0.7483692001052002,
+    0.7491777035680292,
+    0.7498389006764432,
+    0.7513767041526858,
+    0.7500959158278503,
+    0.7463948212583563,
+    0.7482179414962158,
+    0.7472531408910115,
+    0.7465603919799221,
+    0.7465725982918904,
+    0.752520229348843,
+    0.7453937669858017
+  ],
+  "limit": 0.25,
+  "accepted": false,
+  "terminal_rms_residual_ohm": 0.0001983797499418355,
+  "terminal_max_residual_ohm": 0.0003587965708394536,
+  "pairs": [
+    {
+      "repetition": 0,
+      "clock_delta_s": 0.00018165505314726715,
+      "reference_injection_ma": [
+        0.62377,
+        0.09008000000000001
+      ],
+      "bridge_current_ma": [
+        -0.06562455279349641,
+        -0.009472905432102292
+      ],
+      "external_current_ma": [
+        -0.04909281832240017,
+        -0.007217916192628627
+      ]
+    },
+    {
+      "repetition": 1,
+      "clock_delta_s": 0.00017931506408075393,
+      "reference_injection_ma": [
+        0.66444,
+        0.08158000000000001
+      ],
+      "bridge_current_ma": [
+        -0.06990998189227139,
+        -0.008585867123553272
+      ],
+      "external_current_ma": [
+        -0.052374312530584326,
+        -0.006437935379349315
+      ]
+    },
+    {
+      "repetition": 2,
+      "clock_delta_s": 0.00018061432525229293,
+      "reference_injection_ma": [
+        0.6513500000000001,
+        0.10461000000000001
+      ],
+      "bridge_current_ma": [
+        -0.06852411456349551,
+        -0.010996625231207497
+      ],
+      "external_current_ma": [
+        -0.051346616679922776,
+        -0.008466475389740168
+      ]
+    },
+    {
+      "repetition": 3,
+      "clock_delta_s": 0.0001784097131434237,
+      "reference_injection_ma": [
+        0.6557600000000001,
+        0.08277000000000001
+      ],
+      "bridge_current_ma": [
+        -0.06897472808483761,
+        -0.00871641196686311
+      ],
+      "external_current_ma": [
+        -0.05182582316237071,
+        -0.006550738778388233
+      ]
+    },
+    {
+      "repetition": 4,
+      "clock_delta_s": 0.00018046712337138615,
+      "reference_injection_ma": [
+        0.64834,
+        0.06743
+      ],
+      "bridge_current_ma": [
+        -0.06821615546908845,
+        -0.007095673058201516
+      ],
+      "external_current_ma": [
+        -0.05117378606326317,
+        -0.005273150856117472
+      ]
+    },
+    {
+      "repetition": 5,
+      "clock_delta_s": 0.00018226686264455338,
+      "reference_injection_ma": [
+        0.64529,
+        0.032600000000000004
+      ],
+      "bridge_current_ma": [
+        -0.06788067390139868,
+        -0.0034286129253919355
+      ],
+      "external_current_ma": [
+        -0.050670159030428485,
+        -0.0024724701881088103
+      ]
+    },
+    {
+      "repetition": 6,
+      "clock_delta_s": 0.000180743536070338,
+      "reference_injection_ma": [
+        0.65181,
+        0.08318
+      ],
+      "bridge_current_ma": [
+        -0.06855918463964508,
+        -0.008749922152855862
+      ],
+      "external_current_ma": [
+        -0.051294564280743596,
+        -0.0065675947080086235
+      ]
+    },
+    {
+      "repetition": 7,
+      "clock_delta_s": 0.00018347501443116698,
+      "reference_injection_ma": [
+        0.6648000000000001,
+        0.0318
+      ],
+      "bridge_current_ma": [
+        -0.06993489717020428,
+        -0.0033446085972528585
+      ],
+      "external_current_ma": [
+        -0.052263531579567604,
+        -0.0024060116025363346
+      ]
+    },
+    {
+      "repetition": 8,
+      "clock_delta_s": 0.00017960637078573427,
+      "reference_injection_ma": [
+        0.6529400000000001,
+        0.08538
+      ],
+      "bridge_current_ma": [
+        -0.06868410087012128,
+        -0.008980065728685193
+      ],
+      "external_current_ma": [
+        -0.05126627706203738,
+        -0.006784870020746201
+      ]
+    },
+    {
+      "repetition": 9,
+      "clock_delta_s": 0.0001813216267265716,
+      "reference_injection_ma": [
+        0.64451,
+        0.06953000000000001
+      ],
+      "bridge_current_ma": [
+        -0.06779998250437601,
+        -0.007317391675580381
+      ],
+      "external_current_ma": [
+        -0.0506050625278917,
+        -0.005579215585382185
+      ]
+    },
+    {
+      "repetition": 10,
+      "clock_delta_s": 0.00018206941343379413,
+      "reference_injection_ma": [
+        0.64617,
+        0.0998
+      ],
+      "bridge_current_ma": [
+        -0.06797999460598593,
+        -0.010493760724285052
+      ],
+      "external_current_ma": [
+        -0.05115643927338555,
+        -0.007896001891363564
+      ]
+    },
+    {
+      "repetition": 11,
+      "clock_delta_s": 0.000181032048416796,
+      "reference_injection_ma": [
+        0.66022,
+        0.09029000000000001
+      ],
+      "bridge_current_ma": [
+        -0.06945733121155183,
+        -0.009492533794044297
+      ],
+      "external_current_ma": [
+        -0.051769982160477276,
+        -0.007098209077215515
+      ]
+    }
+  ],
+  "mean_bridge_current_ma": [
+    -0.06846214147553938,
+    -0.00805619820083527
+  ],
+  "mean_external_current_ma": [
+    -0.05123661438942273,
+    -0.006062549139132087
+  ]
+}

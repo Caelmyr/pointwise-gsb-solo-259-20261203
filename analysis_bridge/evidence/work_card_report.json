@@ -1,0 +1,292 @@
+{
+  "work_card": "data/boundary-bridge-inputs/工卡.md",
+  "frequency_hz": 593.0,
+  "precision_gate_s": 0.00956,
+  "shunt_fraction_limit": 0.25,
+  "bridge": {
+    "total_equivalent_conductance_s": 1.25,
+    "anchors_mm": [
+      [
+        0.04,
+        0.06
+      ],
+      [
+        0.36,
+        0.06
+      ]
+    ],
+    "attached_nodes": [
+      195,
+      249
+    ],
+    "attached_node_coords_mm": [
+      [
+        0.05407455082422725,
+        0.05257091243890158
+      ],
+      [
+        0.3541094201604759,
+        0.05145005357556056
+      ]
+    ]
+  },
+  "archives": {
+    "horizontal-original": {
+      "archive": "horizontal-original",
+      "archive_id": "electrodes-b6b0e322a7fc442091375d51",
+      "sha256": "b6b0e322a7fc442091375d515a06261b7d55d7384bc9290f6a0f4a771134d881",
+      "actual_mixer_degrees": 20.61,
+      "horizontal_delta_g_s": 0.02091428429410119,
+      "vertical_delta_g_s": -0.021798880488728488,
+      "horizontal_standard_error_s": 0.002075751743655741,
+      "vertical_standard_error_s": 0.006045900239218324,
+      "joint_information_rank": 2,
+      "independently_constrained": true,
+      "both_strips_pass_gate": true,
+      "horizontal_margin_to_gate_s": 0.00748424825634426,
+      "vertical_margin_to_gate_s": 0.003514099760781677,
+      "fit_residual_rms_ohm": 0.00015728998536383812
+    },
+    "vertical-original": {
+      "archive": "vertical-original",
+      "archive_id": "electrodes-5c24ef57d38284a82cbd0878",
+      "sha256": "5c24ef57d38284a82cbd08785c89452bde4271db9d973e9af5862321ae9e5a8c",
+      "actual_mixer_degrees": 77.25,
+      "horizontal_delta_g_s": 0.018890947017678242,
+      "vertical_delta_g_s": -0.016545427647529632,
+      "horizontal_standard_error_s": 0.0058449417090204745,
+      "vertical_standard_error_s": 0.002280808637025254,
+      "joint_information_rank": 2,
+      "independently_constrained": true,
+      "both_strips_pass_gate": true,
+      "horizontal_margin_to_gate_s": 0.0037150582909795263,
+      "vertical_margin_to_gate_s": 0.007279191362974747,
+      "fit_residual_rms_ohm": 0.0002000369218571057
+    },
+    "bridge-center-50": {
+      "archive": "bridge-center-50",
+      "archive_id": "electrodes-17ea5558d06119787777a2ed",
+      "sha256": "17ea5558d06119787777a2ed9c0dbe40e558da590b98649c783976e7db1a093b",
+      "actual_mixer_degrees": 50.0,
+      "horizontal_delta_g_s": 0.020465051597783276,
+      "vertical_delta_g_s": -0.02097422025499869,
+      "horizontal_standard_error_s": 0.0021909873052062814,
+      "vertical_standard_error_s": 0.002237647896214918,
+      "joint_information_rank": 2,
+      "independently_constrained": true,
+      "both_strips_pass_gate": true,
+      "horizontal_margin_to_gate_s": 0.007369012694793719,
+      "vertical_margin_to_gate_s": 0.007322352103785083,
+      "fit_residual_rms_ohm": 0.000180329526985394
+    },
+    "bridge-center-515": {
+      "archive": "bridge-center-515",
+      "archive_id": "electrodes-634a9465053144562ae24d56",
+      "sha256": "634a9465053144562ae24d568be92ed88169fc721d4b45025bf8cfc02fbac78b",
+      "actual_mixer_degrees": 51.5,
+      "horizontal_delta_g_s": 0.019789582586472232,
+      "vertical_delta_g_s": -0.017735233954577493,
+      "horizontal_standard_error_s": 0.0022955142818979614,
+      "vertical_standard_error_s": 0.0022351501662623706,
+      "joint_information_rank": 2,
+      "independently_constrained": true,
+      "both_strips_pass_gate": true,
+      "horizontal_margin_to_gate_s": 0.007264485718102039,
+      "vertical_margin_to_gate_s": 0.007324849833737631,
+      "fit_residual_rms_ohm": 0.00022267105836110536
+    }
+  },
+  "angle_scan": {
+    "grid_step_degrees": 0.01,
+    "joint_rank_at_every_angle": 2,
+    "horizontal_deliverable_closed_interval_degrees": [
+      0.0,
+      87.44120216671595
+    ],
+    "vertical_deliverable_closed_interval_degrees": [
+      12.492097937706738,
+      90.0
+    ],
+    "horizontal_root_degrees": 87.44120216671595,
+    "vertical_root_degrees": 12.492097937706738,
+    "coarse_intervals": {
+      "horizontal": [
+        [
+          0.0,
+          87.44
+        ]
+      ],
+      "vertical": [
+        [
+          12.5,
+          90.0
+        ]
+      ]
+    },
+    "display_note": "0.01 degree grid; roots refined on a 0.001 degree grid."
+  },
+  "held_check": {
+    "horizontal-original": [
+      {
+        "source": "field-04",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 0.00013924792366906642,
+        "max_abs_residual_ohm": 0.00023699744182681393,
+        "max_standardized": 1.3042236159779292
+      },
+      {
+        "source": "field-05",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 9.57418213520007e-05,
+        "max_abs_residual_ohm": 0.0001673631590150132,
+        "max_standardized": 0.8971246360267807
+      }
+    ],
+    "vertical-original": [
+      {
+        "source": "field-04",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 0.00010559348444269804,
+        "max_abs_residual_ohm": 0.00018320792089993043,
+        "max_standardized": 0.8374870244505795
+      },
+      {
+        "source": "field-05",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 0.0001299977194889328,
+        "max_abs_residual_ohm": 0.000244954358052496,
+        "max_standardized": 1.107928533253431
+      }
+    ],
+    "bridge-center-50": [
+      {
+        "source": "field-04",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 0.00013597335299928007,
+        "max_abs_residual_ohm": 0.00021622922069608475,
+        "max_standardized": 1.1899337559196832
+      },
+      {
+        "source": "field-05",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 8.980206313237089e-05,
+        "max_abs_residual_ohm": 0.00016060737493489574,
+        "max_standardized": 0.8609112879421691
+      }
+    ],
+    "bridge-center-515": [
+      {
+        "source": "field-04",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 0.00011828446001693559,
+        "max_abs_residual_ohm": 0.00022508312054064783,
+        "max_standardized": 1.3122396170602812
+      },
+      {
+        "source": "field-05",
+        "supported_rows": 12,
+        "repetitions": 12,
+        "rms_residual_ohm": 0.00012353657500461924,
+        "max_abs_residual_ohm": 0.0002489753506960679,
+        "max_standardized": 1.316367109542651
+      }
+    ]
+  },
+  "shunt_adjudication": {
+    "returns": [
+      {
+        "original_archive": "horizontal-original",
+        "return_archive": "horizontal-partition-return",
+        "reliable_pair_count": 12,
+        "max_abs_clock_delta_s": 0.00018347501443116698,
+        "in_phase_fraction": 0.7484815955854566,
+        "limit": 0.25,
+        "accepted": false,
+        "terminal_rms_residual_ohm": 0.0001983797499418355,
+        "terminal_max_residual_ohm": 0.0003587965708394536,
+        "mean_bridge_current_ma": [
+          -0.06846214147553938,
+          -0.00805619820083527
+        ],
+        "mean_external_current_ma": [
+          -0.05123661438942273,
+          -0.006062549139132087
+        ]
+      },
+      {
+        "original_archive": "vertical-original",
+        "return_archive": "vertical-partition-return",
+        "reliable_pair_count": 12,
+        "max_abs_clock_delta_s": 0.00018342426746187357,
+        "in_phase_fraction": 0.7404485252639132,
+        "limit": 0.25,
+        "accepted": false,
+        "terminal_rms_residual_ohm": 0.00014422215725165801,
+        "terminal_max_residual_ohm": 0.0003600059053333049,
+        "mean_bridge_current_ma": [
+          -0.007401109098817721,
+          -0.0009559140361446807
+        ],
+        "mean_external_current_ma": [
+          -0.005471670084850184,
+          -0.0007785908220120146
+        ]
+      }
+    ],
+    "unwitnessed": {
+      "archive": "horizontal-unwitnessed",
+      "field00_supported_branch_pairs": 0,
+      "status": "held_for_supplementation: no supported field-00 external branch code"
+    },
+    "decision": "Both partition returns show an in-phase external fraction near 0.75 > 0.25 even though terminal voltages revalidate; the pieces are returned and the exchange is not accepted. The unwitnessed piece lacks the required external code."
+  },
+  "strips": {
+    "horizontal_rule": "|y|<0.17 mm and 0.31<=|x|<0.72 mm",
+    "vertical_rule": "|x|<0.17 mm and 0.31<=|y|<0.72 mm",
+    "horizontal_cell_count": 48,
+    "vertical_cell_count": 48,
+    "horizontal_area_mm2": 0.2448238614843769,
+    "vertical_area_mm2": 0.24469164817475225
+  },
+  "pickup_noise": {
+    "source_csv": "拾取原噪声.csv",
+    "pickup_columns": [
+      "N02-N03",
+      "N03-N04",
+      "N06-N07",
+      "N07-N08",
+      "N10-N11",
+      "N11-N12",
+      "N14-N15",
+      "N15-N16"
+    ],
+    "independent_repeats": 120,
+    "sample_std_ohm": [
+      0.0004492814352795552,
+      0.0005026439888877757,
+      0.00039790809871277026,
+      0.0004534377968593363,
+      0.0004416191527140441,
+      0.0004566390283641506,
+      0.0004344140820306845,
+      0.0004530377026290477
+    ],
+    "mean_transfer_std_ohm_12_repeats": [
+      0.0001296963788002763,
+      0.00014510082114545228,
+      0.00011486617395227505,
+      0.00013089621703874432,
+      0.0001274844683493739,
+      0.00013182033297426575,
+      0.00012540454360008993,
+      0.00013078071978296518
+    ]
+  }
+}
