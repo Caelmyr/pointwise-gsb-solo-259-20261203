@@ -4,8 +4,9 @@ const $ = (id) => document.getElementById(id);
 const state = {
   catalog: [], examples: [], originals: [], cache: new Map(), mode: "absolute",
   primary: null, result: null, image: null, busy: false, lastNotice: null,
+  hallPackages: [], hallSha: null, hallSignedUse: "lab_transfer",
 };
-const symbol = {originals:"▤", transfer:"↔", reciprocity:"↺", chamber:"◉", contact:"⊙", reach:"◎",
+const symbol = {originals:"▤", transfer:"↔", "hall-handover":"📋", reciprocity:"↺", chamber:"◉", contact:"⊙", reach:"◎",
   differential:"±", absolute:"▦", spectral:"≋", return:"⇄", scope:"∿", markers:"◇",
   "repeat-audit":"⋯", "source-rank":"⊞", noise:"≀", timing:"◴", "terminal-operator":"⊞", "contact-impact":"▽", "source-check":"⊡", "prior-check":"≈", "reference-coupon":"⧉"};
 const images = {
@@ -154,6 +155,11 @@ function formSettings(values = {}, secondary = null) {
   $("operation-description").textContent = mode.instruction;
   $("option-summary").textContent = mode.secondary_source_role ?
     `Use the source at left and its ${mode.secondary_source_role}.` : "Use the retained physical observations.";
+  if (mode.id === "hall-handover") {
+    renderHallForm(values);
+    $("calculate").textContent = "Read handover sheet";
+    return;
+  }
   const form = [];
   if (mode.secondary_source_role) {
     const ref = mode.secondary_source_role;
@@ -233,6 +239,10 @@ function formSettings(values = {}, secondary = null) {
       inputBox("Maximum cross-visit standard errors","setting-cross","number",scope.cross_standard_error ?? 4.5,{min:1,max:12,step:.1}),
     ]));
   }
+  if (mode.id === "transfer") {
+    form.push(node("p","Thermoelectric EMF must be removed before reading the Hall response. Open the 检具交接单 to combine the ±field native ports, same-pickup thermal reading, bridge calibration, lock angle and reception edges.","hall-hint"));
+    form.push(button("Add 检具交接单 · Fixture handover sheet", () => chooseMode("hall-handover"), "flat hall-jump"));
+  }
   empty($("physical-settings"),form);
   $("calculate").textContent = mode.available_images.length ? "Calculate image" : "Read measurement";
 }
@@ -298,7 +308,9 @@ async function setOriginal(original, runNow = false) {
 }
 async function calculate(event) {
   event?.preventDefault();
-  if (state.busy || !state.primary) return;
+  if (state.busy) return;
+  if (state.mode === "hall-handover") return calculateHall();
+  if (!state.primary) return;
   try {
     const tool = currentTool();
     const secondary = value("secondary") || null;
@@ -534,6 +546,7 @@ function actionBar() {
 }
 function showResult(outcome) {
   state.result = outcome;state.image = null;
+  if (outcome.report.method_id === "hall-handover") { showHallResult(outcome); actionBar(); return; }
   visualContent();actionBar();
   empty($("checks"),keyChecks(outcome.report));
   const data = rowsForReport(outcome.report);
@@ -637,6 +650,256 @@ async function verifyFile(event) {
     await refreshOriginals();
   } catch (error) { $("evidence-verification").textContent = error.message; }
   finally { input.value = ""; }
+}
+// ---------------------------------------------------------------- Hall handover sheet
+const HALL_GATE_LABELS = {
+  locked_angles: "锁角全部闭合且角码有效",
+  same_field_joint_check: "同场相对变化 ≤ 0.004，可联合约束",
+  at_least_two_tilt_sessions_with_matched_codes: "≥2 个倾位有 ≥4 份匹配电码+热码",
+  matched_electric_thermal_codes: "每个方向 ≥4 份匹配受支持电码与热码",
+  timing_within_2ms: "资料与内层原包匹配时差 ≤ 2 ms",
+  independent_thermal_reading: "同一拾取点独立温差可读",
+  narrow_bound_lower_ge_0_31: "窄界下界 ≥ 0.31 Ω/T",
+  narrow_bound_width_le_0_031: "窄界总宽 ≤ 0.031 Ω/T",
+  two_field_polarities: "两个实际外场极性",
+  four_groups_times_24_cycles: "四组实体接线 × 每组 24 周期齐全",
+  all_receiver_edges_supported: "两极四组每次接收端边沿均受支持",
+  no_supported_edge_below_adc_floor: "无“支持且 ADC<500”的未走到边沿",
+  cadence_7_8_to_8_2_hz: "原沿节拍在 7.8–8.2 Hz",
+  clamp_locked_above_500: "受证时段夹具闭合原码 > 500",
+  intrinsic_coefficient_lower_ge_0_28: "实际本征系数保守下界 ≥ 0.28 Ω/T",
+};
+function hallVerdictClass(v) {
+  return v === "accept" ? "hall-accept" : v === "reject" ? "hall-reject" : "hall-supplement";
+}
+function hallGateList(gates) {
+  const wrap = node("div", null, "hall-gates");
+  for (const [key, ok] of Object.entries(gates || {})) {
+    const row = node("div", null, "hall-gate " + (ok ? "ok" : "bad"));
+    row.append(node("span", null, ok ? "✓" : "✗"), node("span", HALL_GATE_LABELS[key] || key));
+    wrap.append(row);
+  }
+  return wrap;
+}
+function renderHallForm(values = {}) {
+  const wrap = node("div", null, "hall-form");
+  wrap.append(node("p", "Upload the outer hall-transfer ZIP (pilot-fixture or receipts-C*.zip). Its inner native ±field packages are retained as ordinary OhmSection originals; the CSVs carry the independent thermal, bridge calibration, lock angle, same-field monitor and receiver-edge evidence.", "hall-intro"));
+  const upload = node("label", "Import hall-transfer package");
+  const file = node("input");
+  file.type = "file"; file.accept = ".zip,application/zip";
+  file.id = "hall-file";
+  file.addEventListener("change", uploadHallFile);
+  upload.append(file);
+  const status = node("p", "", "hall-upload-status"); status.id = "hall-upload-status";
+  wrap.append(upload, status);
+  const choices = (state.hallPackages || []).map(hp => [hp.hall_sha256, `${hp.notice?.package || hp.filename} · ${hp.filename}`]);
+  const pkgSelect = selectBox("Retained hall-transfer package", "hall-package-select",
+    choices.length ? choices : [["", "Upload a hall ZIP first"]], values.hall_sha256 || state.hallSha || "");
+  wrap.append(pkgSelect);
+  const signed = values.signed_use || state.hallSignedUse || "lab_transfer";
+  wrap.append(selectBox("Signed usage to re-judge against", "hall-signed-use", [
+    ["auto", "Auto · engine selects the issuable sheet"],
+    ["lab_transfer", "Lab · traceable narrow bound (≥0.31, width ≤0.031)"],
+    ["mount_polarity", "Install · in-situ quick-swap polarity (≥0.28 + edges)"],
+  ], signed));
+  wrap.append(node("p", "The sheet subtracts this run's thermoelectric EMF with the open-circuit ruler, projects Bz·cosθ+Bx·sinθ with the lock angle and same-field check, and classifies each return as 当次可接 / 确实不符退回 / 原证不足待补.", "hall-intro"));
+  empty($("physical-settings"), [wrap]);
+  refreshHallPackages(values.hall_sha256 || state.hallSha);
+}
+async function refreshHallPackages(selectSha) {
+  try {
+    const data = await api("/api/hall/packages");
+    state.hallPackages = data.hall_packages || [];
+    const select = $("hall-package-select");
+    if (!select) return;
+    const previous = selectSha || state.hallSha || select.value;
+    select.replaceChildren();
+    if (!state.hallPackages.length) {
+      select.append(node("option", "Upload a hall ZIP first"));
+      select.value = "";
+      state.hallSha = null;
+      return;
+    }
+    for (const hp of state.hallPackages) {
+      const option = node("option", `${hp.notice?.package || ""} · ${hp.filename}`);
+      option.value = hp.hall_sha256;
+      select.append(option);
+    }
+    select.value = state.hallPackages.some(h => h.hall_sha256 === previous) ? previous : state.hallPackages[0].hall_sha256;
+    state.hallSha = select.value;
+    select.addEventListener("change", () => { state.hallSha = select.value; syncHallAnchor(); });
+    await syncHallAnchor();
+  } catch (error) { notify(error.message); }
+}
+async function syncHallAnchor(anchorId) {
+  const sha = state.hallSha;
+  const hp = (state.hallPackages || []).find(h => h.hall_sha256 === sha);
+  const id = anchorId || hp?.anchor_primary;
+  if (!id) return;
+  try { state.primary = await knownOriginal(id); sourceInfo(); } catch (error) { /* anchor optional until calculate */ }
+}
+async function uploadHallFile(event) {
+  const input = event.target, file = input.files[0];
+  if (!file) return;
+  const status = $("hall-upload-status");
+  if (status) status.textContent = "Retaining outer package and its inner native ZIPs…";
+  try {
+    const form = new FormData(); form.append("package", file);
+    const loaded = await api("/api/hall/packages", { method: "POST", body: form });
+    const hp = loaded.hall_package;
+    state.hallPackages = (await api("/api/hall/packages")).hall_packages;
+    await refreshHallPackages(hp.hall_sha256);
+    state.hallSha = hp.hall_sha256;
+    await syncHallAnchor(hp.anchor_primary);
+    if (status) status.textContent = `Retained ${hp.filename} · ${Object.keys(hp.inner || {}).length} inner native packages · anchor ${hp.anchor_primary?.slice(0, 18)}…`;
+    notify("Hall handover package retained with its exact originals.");
+  } catch (error) {
+    if (status) status.textContent = "";
+    notify(error.message);
+  } finally { input.value = ""; }
+}
+async function calculateHall() {
+  const sha = $("hall-package-select")?.value || state.hallSha;
+  if (!sha) { notify("Choose or upload a hall-transfer package first."); return; }
+  const signed = $("hall-signed-use")?.value || "auto";
+  state.hallSha = sha; state.hallSignedUse = signed;
+  const hp = (state.hallPackages || []).find(h => h.hall_sha256 === sha);
+  if (hp?.anchor_primary) { state.primary = await knownOriginal(hp.anchor_primary); sourceInfo(); }
+  if (!state.primary) { notify("The retained package has no inner native anchor original."); return; }
+  try {
+    state.busy = true; $("calculate").disabled = true;
+    const result = await send("/api/calculate", {
+      operation: "hall-handover", primary: state.primary.id, secondary: null,
+      settings: { hall_sha256: sha, signed_use: signed },
+    });
+    showResult(result);
+  } catch (error) { notify(error.message); }
+  finally { state.busy = false; $("calculate").disabled = false; }
+}
+function hallCheckRows(r) {
+  const v = r.receipt_verdict, c = r.coefficient;
+  const fit = c.lab_joint_fit || c.all_mounts_fit;
+  const rows = [];
+  const push = (label, value) => { if (value !== undefined && value !== null) rows.push([label, value]); };
+  push("Selected issuance", r.selected_label || "No track passes");
+  push("Receipt decision", `${v.verdict_label} (${v.verdict})`);
+  if (fit) {
+    push("Corrected transverse K", `${pretty(fit.K_omega_per_t, 4)} Ω/T`);
+    push("Common Bx/Bz fit", pretty(fit.r_bx_over_bz, 3));
+    push("Joint fit mounts", fit.mounts_used.join(", "));
+  }
+  if (c.lab_conservative) push("Lab conservative range", `${pretty(c.lab_conservative.k_low, 4)} – ${pretty(c.lab_conservative.k_high, 4)} Ω/T (width ${pretty(c.lab_conservative.width, 4)})`);
+  if (c.mount_conservative) push("Mount worst-case range", `${pretty(c.mount_conservative.k_low, 4)} – ${pretty(c.mount_conservative.k_high, 4)} Ω/T over Bx/Bz ±0.30`);
+  push("Same-field check", r.same_field.joint_constraint_allowed ? `pass · deviation ${r.same_field.max_code_deviation} codes` : `blocked · ${r.same_field.reason}`);
+  push("Installed receiver edges", r.sessions.installed.edge_status);
+  push("Max record match dt", `${pretty(Math.max(...Object.values(r.sessions).map(s => s.timing_max_abs_dt_ms)), 2)} ms (gate 2 ms)`);
+  push("Station window", `${pretty(r.package.station_window_s, 0)} s`);
+  const line = node("div", null, "check-list");
+  for (const [label, value] of rows) {
+    const row = node("div", null, "check-row");
+    row.append(node("span", label), node("b", value));
+    line.append(row);
+  }
+  return line;
+}
+function hallFindings(title, items, klass) {
+  if (!items || !items.length) return null;
+  const card = node("div", null, `hall-findings ${klass}`);
+  card.append(node("h3", title));
+  for (const item of items) card.append(node("p", "• " + item));
+  return card;
+}
+function showHallResult(outcome) {
+  const r = outcome.report, v = r.receipt_verdict;
+  $("visual-title").textContent = "检具交接单 · Fixture handover";
+  $("visual-unit").textContent = `${r.package.notice.specimen} · ${r.package.notice.package} · ${r.package.filename}`;
+  empty($("switcher"));
+  const sheet = node("div", null, "hall-sheet");
+
+  const banner = node("div", null, `hall-banner ${hallVerdictClass(v.verdict)}`);
+  const bLeft = node("div");
+  bLeft.append(node("div", `收件判定 · ${v.verdict_label}`, "hall-banner-verdict"));
+  bLeft.append(node("div", `${r.package.notice.specimen} · visit ${r.package.notice.visit} · package ${r.package.notice.package} · station ${pretty(r.package.station_window_s, 0)} s`, "hall-banner-meta"));
+  const bRight = node("div");
+  bRight.append(node("div", r.selected_label ? `本次选定签发单：${r.selected_label}` : "没有轨道通过全部签发门", "hall-banner-sheet"));
+  bRight.append(node("div", `Engine verdict: ${v.verdict}`, "hall-banner-meta"));
+  banner.append(bLeft, bRight);
+  sheet.append(banner);
+
+  const certs = node("div", null, "hall-certs");
+  certs.append(hallCertCard("lab_transfer", r), hallCertCard("mount_polarity", r));
+  sheet.append(certs);
+
+  const field = node("div", null, "hall-fieldcard data-card");
+  field.append(node("h3", "True field at the coupon vs axial probe"));
+  const fit = r.coefficient.lab_joint_fit || r.coefficient.all_mounts_fit;
+  const fieldLines = [];
+  if (fit) fieldLines.push(`Thermoelectric-corrected joint fit over ${fit.mounts_used.join("/")}: K = ${pretty(fit.K_omega_per_t, 4)} Ω/T, common Bx/Bz = ${pretty(fit.r_bx_over_bz, 3)} (residual SD ${pretty(fit.residual_sd_ohm, 2)} Ω)`);
+  fieldLines.push(`Axial probe reads |Bz| ≈ ${pretty(r.sessions.low.bz_abs_t, 4)} T on both field polarities; normal field uses Bn = Bz·cosθ + Bx·sinθ with signed lock angle θ.`);
+  fieldLines.push(`Same-field monitor: ${r.same_field.available ? `deviation ${r.same_field.max_code_deviation} counts → ratio bound ${pretty(r.same_field.ratio_change_bound, 5)} (gate ${r.same_field.gate}); joint constraint ${r.same_field.joint_constraint_allowed ? "allowed" : "forbidden"}.` : "file absent."}`);
+  fieldLines.push(`Independent clock gates: ${r.clock_gates.available ? (r.clock_gates.independent_clock_corroboration ? "K1/K2 clamp-ready and Q1/Q2 opposite-field settled events corroborated" : "settled gate events incomplete") + ` · span ${pretty(r.clock_gates.clock_span_s, 1)} s` : "absent."}`);
+  for (const line of fieldLines) field.append(node("p", line, "hall-fieldline"));
+  sheet.append(field);
+
+  const rejectCard = hallFindings("Provable non-conformance · 退回依据", v.reject_findings, "hall-reject-card");
+  const supplementCard = hallFindings("Missing / unsupported evidence · 待补依据", v.supplement_findings, "hall-supplement-card");
+  const gapCard = hallFindings("Remaining-evidence notes", v.evidence_gaps, "hall-gap-card");
+  for (const card of [rejectCard, supplementCard, gapCard]) if (card) sheet.append(card);
+  sheet.append(node("p", `Decision basis: ${v.acceptance_basis}.`, "hall-basis"));
+
+  empty($("visual-stage"), [sheet]);
+  empty($("checks"), [hallCheckRows(r)]);
+
+  const detail = [];
+  detail.push(dataTable("Mount evidence · lock angle, corrected response and timing",
+    ["Mount", "θ (°)", "Clamp lock", "Edge status", "Cadence", "Sufficient blocks", "h corrected odd (Ω)", "|Bz| (T)", "Max dt (ms)"],
+    ["low", "near", "high", "installed"].map(m => {
+      const s = r.sessions[m];
+      return [m, pretty(s.angle_deg, 2), s.lock_ok ? "closed >500" : "NOT LOCKED", s.edge_status,
+        s.cadence_ok ? "qualified" : "OUT OF BAND", `${s.usable_blocks.length} of 2 (thermal ${s.thermal_supported_rows}/${s.thermal_rows})`,
+        pretty(s.h_corrected_odd_ohm, 5), pretty(s.bz_abs_t, 4), pretty(s.timing_max_abs_dt_ms, 2)];
+    })));
+  const instCells = Object.entries(r.sessions.installed.cells).map(([cell, c]) =>
+    [cell, c.edge_count, c.cycles_complete ? "complete" : "INCOMPLETE", c.supported, c.unsupported,
+     c.supported_low_adc_lt_500, pretty(c.cadence_hz, 3)]);
+  detail.push(dataTable("Installed receiver edge cells · two polarities × four groups × 24 cycles",
+    ["Cell (slot/coil)", "Edges", "Cycles 0–23", "Supported", "Unsupported", "Supported ADC<500", "Cadence (Hz)"], instCells));
+  detail.push(dataTable("Bridge calibration rulers (least-squares fits)",
+    ["Ruler file", "Thermopile (ADU/K)", "Open transverse (ADU/K)", "Magnet probe (ADU/T)", "Thermopile residual SD"],
+    ["settled", "cycling"].filter(k => r.calibration[k]).map(k => {
+      const c = r.calibration[k];
+      return [k, pretty(c.thermopile_adu_per_K, 1), pretty(c.open_transverse_adu_per_K, 1),
+        pretty(c.magnet_adu_per_T, 1), pretty(c.thermopile_residual_sd_adu, 1)];
+    })));
+  const raw = node("details", null, "data-card");
+  const exact = node("pre", "Open for the calculation record, retained identities and verdict.");
+  raw.append(node("summary", "Originals, calculation record and reproducibility"), exact);
+  raw.addEventListener("toggle", () => {
+    if (raw.open) exact.textContent = JSON.stringify({
+      calculation: outcome.record?.calculation || outcome.record,
+      report_identities: r.original_evidence || {package: r.package, sessions: Object.fromEntries(Object.entries(r.sessions).map(([m, s]) => [m, s.inner_archives]))},
+      receipt_verdict: v,
+    }, null, 2);
+  });
+  detail.push(raw);
+  empty($("result-detail"), detail);
+}
+function hallCertCard(track, r) {
+  const t = r.certificates[track];
+  const card = node("section", null, "hall-cert " + (t.eligible ? "eligible" : "blocked"));
+  const head = node("header", null, "hall-cert-head");
+  head.append(node("h3", t.label), node("span", t.eligible ? "Gates pass · 可签发" : "Gates fail · 不可签"));
+  card.append(head);
+  if (t.coefficient_range_omega_t)
+    card.append(node("p", `Conservative range: ${pretty(t.coefficient_range_omega_t[0], 4)} – ${pretty(t.coefficient_range_omega_t[1], 4)} Ω/T`));
+  if (t.point_k_omega_t !== null && t.point_k_omega_t !== undefined)
+    card.append(node("p", `Point K ≈ ${pretty(t.point_k_omega_t, 4)} Ω/T${t.fitted_r_bx_bz !== undefined && t.fitted_r_bx_bz !== null ? ` · fitted Bx/Bz ≈ ${pretty(t.fitted_r_bx_bz, 3)}` : ""}`));
+  if (track === "mount_polarity")
+    card.append(node("p", `Installed lock angle θ = ${pretty(t.installed_angle_deg, 2)}° · edge status: ${t.edge_status} · max match dt ${pretty(t.timing_max_dt_ms, 2)} ms`));
+  if (track === "lab_transfer")
+    card.append(node("p", `Tilt positions used: ${(t.mounts_used || []).join(", ")} · acquisition span ${pretty(t.acquisition_span_s, 1)} s`));
+  card.append(hallGateList(t.gates));
+  return card;
 }
 async function boot() {
   $("settings-form").addEventListener("submit",calculate);

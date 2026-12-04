@@ -1,0 +1,13 @@
+event,origin,clock_s,guard_adc,settled
+move_clamp_open,K1,203.125,19,0
+move_clamp_new_key_in,K1,206.523,35,0
+move_clamp_ready,K1,210.368,1741,1
+move_clamp_open,K2,315.410,18,0
+move_clamp_new_key_in,K2,319.180,33,0
+move_clamp_ready,K2,322.635,1738,1
+field_first_source_stop,Q1,558.233,36,0
+field_crosses_zero,Q1,560.093,28,0
+field_opposite_valid,Q1,563.261,1710,1
+field_first_source_stop,Q2,602.620,35,0
+field_crosses_zero,Q2,604.589,27,0
+field_opposite_valid,Q2,607.653,1698,1

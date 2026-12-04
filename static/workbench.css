@@ -105,3 +105,43 @@ dialog h3{font-size:.87rem;margin-top:14px;margin-bottom:8px}
 @media(max-width:630px){.bar{padding:0 10px;gap:8px;height:56px}.bar-description,.online{display:none}.identity{font-size:19px}.identity .brand-mark{width:26px;height:26px}.shell{display:block}.rail{padding:11px}.source-block{margin:0 0 9px;padding:0 0 7px;display:flex;gap:8px;align-items:center}.source-block h2,.source-note{display:none}.source-button{max-width:152px;margin-left:auto}.rail nav h2{display:none}#mode-nav{display:flex;overflow-x:auto}.nav-button{width:auto;white-space:nowrap;gap:3px;padding:5px 7px}.rail nav{margin-bottom:3px}#supplement{padding:0;border-top:0}main{padding:15px 10px}.page-heading{display:block}.origin{display:inline-block;margin-top:7px}.side{grid-template-columns:1fr}.stage{margin:0 7px;min-height:180px}}
 
 #visual-stage>.kbd-coord{padding:0 12px 9px;text-align:center}.check-line{display:flex;align-items:center;gap:6px;margin:.7rem 0}.check-line input{width:auto;margin:0}
+
+/* Hall fixture handover sheet */
+.hall-hint{font-size:.76rem;color:var(--muted);line-height:1.5;background:#eef4ea;border:1px solid #d8e6d5;border-radius:7px;padding:8px 10px}
+.hall-jump{width:100%;text-align:center;background:#155b50;color:#f2fbf1;border-color:#155b50}
+.hall-upload-status{font-size:.72rem;color:var(--teal);min-height:1.1em;overflow-wrap:anywhere}
+.hall-form{display:grid;gap:10px}
+.hall-intro{font-size:.75rem;color:var(--muted);line-height:1.55}
+.hall-sheet{width:100%;max-height:calc(100vh - 235px);overflow:auto;padding:14px 16px 18px;display:grid;gap:13px;align-content:start}
+.hall-banner{display:flex;justify-content:space-between;gap:14px;align-items:center;border-radius:10px;padding:13px 16px;border:1px solid;font-weight:650}
+.hall-banner-verdict{font-size:1.12rem;letter-spacing:-.01em}
+.hall-banner-meta{font-size:.72rem;font-weight:500;opacity:.82;margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+.hall-banner-sheet{font-size:.86rem;text-align:right}
+.hall-accept{background:#e7f3e4;border-color:#a9cfa2;color:#1d5a33}
+.hall-reject{background:#fbe7e3;border-color:#e0a79c;color:#8a2c1c}
+.hall-supplement{background:#fbf1dc;border-color:#e3cb92;color:#7a5410}
+.hall-certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.hall-cert{border:1px solid var(--fine);border-radius:10px;background:#fbfdf9;padding:12px 14px;display:grid;gap:7px;align-content:start}
+.hall-cert.eligible{border-color:#b7d6ae;box-shadow:inset 3px 0 0 #3f8a4f}
+.hall-cert.blocked{border-color:#e0c3b8;box-shadow:inset 3px 0 0 #b4503a}
+.hall-cert-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hall-cert-head h3{font-size:.88rem;letter-spacing:-.01em}
+.hall-cert-head span{font-size:.7rem;font-weight:750;white-space:nowrap;padding:2px 7px;border-radius:20px;background:#e9f1e5;color:#35603c}
+.hall-cert.blocked .hall-cert-head span{background:#f6e3dd;color:#8a2c1c}
+.hall-cert p{font-size:.76rem;color:#3c554a;line-height:1.5}
+.hall-gates{display:grid;gap:3px;margin-top:2px}
+.hall-gate{display:flex;gap:7px;align-items:flex-start;font-size:.72rem;line-height:1.4}
+.hall-gate span:first-child{font-weight:800;width:13px;flex:none}
+.hall-gate.ok{color:#2c6b3c}.hall-gate.bad{color:#9a3423}
+.hall-fieldcard{padding:12px 15px;display:grid;gap:6px}
+.hall-fieldcard h3{padding:0 0 2px;font-size:.88rem}
+.hall-fieldline{font-size:.75rem;color:#3c554a;line-height:1.55}
+.hall-findings{border-radius:10px;padding:11px 15px;display:grid;gap:5px;border:1px solid}
+.hall-findings h3{font-size:.85rem}
+.hall-findings p{font-size:.76rem;line-height:1.55}
+.hall-reject-card{background:#fdf0ed;border-color:#e6b8ac}.hall-reject-card h3,.hall-reject-card p{color:#7c2a1b}
+.hall-supplement-card{background:#fdf7e8;border-color:#e6d29a}.hall-supplement-card h3,.hall-supplement-card p{color:#6f4d0f}
+.hall-gap-card{background:#f3f6f1;border-color:#d6e0d3}.hall-gap-card h3{color:#43594c}
+.hall-basis{font-size:.72rem;color:var(--muted);line-height:1.5}
+#checks .check-list{display:grid}
+@media(max-width:920px){.hall-sheet{max-height:none}.hall-banner{flex-direction:column;align-items:flex-start}.hall-banner-sheet{text-align:left}}

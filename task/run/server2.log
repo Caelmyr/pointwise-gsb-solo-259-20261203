@@ -1,0 +1,14 @@
+ * Serving Flask app 'ohmsection'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:20662
+ * Running on http://10.231.240.128:20662
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [04/Dec/2026 04:53:19] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:53:19] "GET /api/results HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:53:19] "GET /api/hall/packages HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:53:19] "GET /api/originals HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:53:19] "POST /api/results/section-7af20dcb999a78836c751e37eef566f2/recalculate HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:55:53] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:55:53] "GET /api/workbench HTTP/1.1" 200 -

@@ -33,8 +33,12 @@ CREATE TABLE IF NOT EXISTS results(
 CREATE TABLE IF NOT EXISTS saved_results(
   id TEXT PRIMARY KEY REFERENCES results(id),
   display_label TEXT NOT NULL, analyst_notes TEXT NOT NULL, saved_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS hall_packages(
+  sha TEXT PRIMARY KEY, filename TEXT NOT NULL, source BLOB NOT NULL,
+  registered_at TEXT NOT NULL, notice TEXT NOT NULL, inner_ids TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS by_acquisition_visit ON acquisitions(specimen,visit,id);
 CREATE INDEX IF NOT EXISTS by_source_result ON results(source_a,operation,id);
+CREATE INDEX IF NOT EXISTS by_hall_registered ON hall_packages(registered_at DESC,sha);
 """
 
 
@@ -133,6 +137,61 @@ class Repository:
                 if original is None or original['sha']!=archive.sha256:
                     raise InputError('The exact stored original did not match this acquisition identity.')
         return archive,duplicate
+
+    def ingest_hall_package(self,filename,raw):
+        """Retain an outer hall-transfer ZIP and ingest its inner native packages."""
+        from .hall_handover import MOUNTS, load_hall_bytes
+        safe_name=basename(filename)
+        pkg=load_hall_bytes(raw,safe_name)
+        with self.open() as conn:
+            with conn:
+                existing=conn.execute('SELECT sha FROM hall_packages WHERE sha=?',(pkg.sha256,)).fetchone()
+                duplicate=existing is not None
+                if not duplicate:
+                    conn.execute('INSERT INTO hall_packages(sha,filename,source,registered_at,notice,inner_ids) '
+                                 'VALUES(?,?,?,?,?,?)',
+                                 (pkg.sha256,safe_name,sqlite3.Binary(raw),now(),
+                                  stable_json(pkg.notice).decode(),'{}'))
+        inner_ids={}
+        for mount in MOUNTS:
+            for polarity in ('positive','negative'):
+                member=f'{mount}/{polarity}.zip'
+                inner_raw=pkg.files[member]
+                archive,already=self.ingest(f'{mount}-{polarity}.zip',inner_raw)
+                inner_ids[member]={'archive_id':archive.id,'sha256':archive.sha256,
+                                   'embedded_path':member,'already_retained':already}
+        encoded=stable_json(inner_ids).decode()
+        with self.open() as conn:
+            with conn:
+                conn.execute('UPDATE hall_packages SET inner_ids=? WHERE sha=?',(encoded,pkg.sha256))
+        anchor=inner_ids.get('installed/positive.zip') or inner_ids.get('low/positive.zip')
+        return {'hall_sha256':pkg.sha256,'filename':safe_name,'already_retained':duplicate,
+                'notice':pkg.notice,'inner':inner_ids,'anchor_primary':anchor['archive_id']}
+
+    def known_hall(self):
+        with self.open() as conn:
+            rows=conn.execute('SELECT sha,filename,registered_at,notice,inner_ids FROM hall_packages '
+                              'ORDER BY registered_at DESC,sha LIMIT ?',(COLLECTION_LIMIT,)).fetchall()
+        result=[]
+        for row in rows:
+            inner=json.loads(row['inner_ids'] or '{}')
+            anchor=(inner.get('installed/positive.zip') or inner.get('low/positive.zip') or {}).get('archive_id')
+            result.append({'hall_sha256':row['sha'],'filename':row['filename'],
+                           'registered_at':row['registered_at'],'notice':json.loads(row['notice']),
+                           'inner':inner,'anchor_primary':anchor})
+        return result
+
+    def hall_package(self,sha):
+        if not isinstance(sha,str) or not re.fullmatch(r'[0-9a-f]{64}',sha):
+            raise InputError('Choose a retained hall-transfer package by its exact SHA-256 identity.')
+        with self.open() as conn:
+            row=conn.execute('SELECT filename,source FROM hall_packages WHERE sha=?',(sha,)).fetchone()
+            if row is None:
+                raise InputError('The required hall-transfer package is unavailable in this volume.')
+            raw=bytes(row['source'])
+        if digest(raw)!=sha:
+            raise InputError('The retained hall-transfer package failed its exact checksum.')
+        return row['filename'],raw
 
     def original(self,token):
         token=source_id(token)

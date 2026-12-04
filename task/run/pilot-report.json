@@ -1,0 +1,1041 @@
+{
+  "format": "ohmsection-hall-handover/1",
+  "package": {
+    "sha256": "50df9cbe4b79ae321d94d4b36ff9fcfd424d9ebee8a1f9840a2ffc22a2bf2141",
+    "filename": "pilot-fixture.zip",
+    "source": "zip",
+    "notice": {
+      "source": "synthetic inert teaching observation",
+      "specimen": "teaching-hall-coupon-31",
+      "visit": "pilot",
+      "package": "c51",
+      "fixture_clock_seconds": 235.0
+    },
+    "station_window_s": 235.0
+  },
+  "calibration": {
+    "settled": {
+      "thermopile_adu_per_K": 19999.376114082,
+      "thermopile_intercept_adu": 3.882352941176377,
+      "thermopile_residual_sd_adu": 12.408718998734033,
+      "thermopile_slope_se": 22.339022960153603,
+      "open_transverse_adu_per_K": 9551.336898395724,
+      "open_transverse_intercept_adu": 1.352941176470525,
+      "open_residual_sd_adu": 3.8919222530170954,
+      "open_slope_se": 7.006504102329308,
+      "magnet_adu_per_T": 49995.42483660132,
+      "magnet_intercept_adu": 0.2941176470586145,
+      "magnet_residual_sd_adu": 2.579963013363933,
+      "magnet_slope_se": 4.257573397754992,
+      "steps": 17
+    },
+    "cycling": {
+      "thermopile_adu_per_K": 19987.78966131908,
+      "thermopile_intercept_adu": -21.88235294117666,
+      "thermopile_residual_sd_adu": 76.36917452083311,
+      "thermopile_slope_se": 137.48500092901773,
+      "open_transverse_adu_per_K": 9550.267379679146,
+      "open_transverse_intercept_adu": -0.35294117647065204,
+      "open_residual_sd_adu": 4.356874216818324,
+      "open_slope_se": 7.84354236516561,
+      "magnet_adu_per_T": 49991.66666666668,
+      "magnet_intercept_adu": 0.3529411764703643,
+      "magnet_residual_sd_adu": 2.314913287665914,
+      "magnet_slope_se": 3.820176173310767,
+      "steps": 17
+    }
+  },
+  "same_field": {
+    "available": true,
+    "rows": [
+      {
+        "session": "pilot",
+        "mount": "low",
+        "trial": "c51",
+        "relative_monitor_adu": 1720,
+        "radius_guard_online": "1"
+      },
+      {
+        "session": "pilot",
+        "mount": "near",
+        "trial": "c51",
+        "relative_monitor_adu": 1721,
+        "radius_guard_online": "1"
+      },
+      {
+        "session": "pilot",
+        "mount": "high",
+        "trial": "c51",
+        "relative_monitor_adu": 1722,
+        "radius_guard_online": "1"
+      }
+    ],
+    "tilt_codes": [
+      1720,
+      1721,
+      1722
+    ],
+    "max_code_deviation": 2,
+    "ratio_change_bound": 0.0014,
+    "gate": 0.004,
+    "per_code_ratio_bound": 0.0007,
+    "guard_online": true,
+    "joint_constraint_allowed": true,
+    "reason": null
+  },
+  "clock_gates": {
+    "available": true,
+    "events": [
+      {
+        "event": "move_clamp_open",
+        "origin": "K1",
+        "clock_s": 203.125,
+        "guard_adc": 19,
+        "settled": false
+      },
+      {
+        "event": "move_clamp_new_key_in",
+        "origin": "K1",
+        "clock_s": 206.523,
+        "guard_adc": 35,
+        "settled": false
+      },
+      {
+        "event": "move_clamp_ready",
+        "origin": "K1",
+        "clock_s": 210.368,
+        "guard_adc": 1741,
+        "settled": true
+      },
+      {
+        "event": "move_clamp_open",
+        "origin": "K2",
+        "clock_s": 315.41,
+        "guard_adc": 18,
+        "settled": false
+      },
+      {
+        "event": "move_clamp_new_key_in",
+        "origin": "K2",
+        "clock_s": 319.18,
+        "guard_adc": 33,
+        "settled": false
+      },
+      {
+        "event": "move_clamp_ready",
+        "origin": "K2",
+        "clock_s": 322.635,
+        "guard_adc": 1738,
+        "settled": true
+      },
+      {
+        "event": "field_first_source_stop",
+        "origin": "Q1",
+        "clock_s": 558.233,
+        "guard_adc": 36,
+        "settled": false
+      },
+      {
+        "event": "field_crosses_zero",
+        "origin": "Q1",
+        "clock_s": 560.093,
+        "guard_adc": 28,
+        "settled": false
+      },
+      {
+        "event": "field_opposite_valid",
+        "origin": "Q1",
+        "clock_s": 563.261,
+        "guard_adc": 1710,
+        "settled": true
+      },
+      {
+        "event": "field_first_source_stop",
+        "origin": "Q2",
+        "clock_s": 602.62,
+        "guard_adc": 35,
+        "settled": false
+      },
+      {
+        "event": "field_crosses_zero",
+        "origin": "Q2",
+        "clock_s": 604.589,
+        "guard_adc": 27,
+        "settled": false
+      },
+      {
+        "event": "field_opposite_valid",
+        "origin": "Q2",
+        "clock_s": 607.653,
+        "guard_adc": 1698,
+        "settled": true
+      }
+    ],
+    "settled_count": 4,
+    "independent_clock_corroboration": true,
+    "clock_span_s": 404.528
+  },
+  "sessions": {
+    "low": {
+      "mount": "low",
+      "angle_deg": -33.012,
+      "angle_code_median": -1179.0,
+      "angle_observation_sd_deg": 0.0209,
+      "angle_system_bound_deg": 0.14,
+      "lock_min_code": 1740,
+      "lock_ok": true,
+      "edge_rows": 40,
+      "cells": {
+        "slot0/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.25,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1636
+        },
+        "slot0/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2498,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1621,
+          "edge_adc_max": 1636
+        },
+        "slot1/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2497,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1622,
+          "edge_adc_max": 1632
+        },
+        "slot1/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2494,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1625,
+          "edge_adc_max": 1638
+        },
+        "slot2/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2504,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1626,
+          "edge_adc_max": 1637
+        },
+        "slot2/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2496,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1622,
+          "edge_adc_max": 1634
+        },
+        "slot3/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2502,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1635
+        },
+        "slot3/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2503,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1638
+        }
+      },
+      "cycles_complete": true,
+      "cadence_hz_by_cell": {
+        "slot0/coil-1": 3.25,
+        "slot0/coil1": 3.2498,
+        "slot1/coil-1": 3.2497,
+        "slot1/coil1": 3.2494,
+        "slot2/coil-1": 3.2504,
+        "slot2/coil1": 3.2496,
+        "slot3/coil-1": 3.2502,
+        "slot3/coil1": 3.2503
+      },
+      "cadence_ok": true,
+      "unsupported_edges": [],
+      "low_adc_edges": [],
+      "edge_status": "complete",
+      "thermal_rows": 40,
+      "thermal_supported_rows": 40,
+      "thermal_blank_or_unsupported_rows": 0,
+      "timing_max_abs_dt_ms": 1.08,
+      "timing_within_2ms": true,
+      "join_missing_rows": 0,
+      "inner_archives": {
+        "positive": {
+          "archive_id": "electrodes-605e286dd90ab9cfb68ff114",
+          "sha256": "605e286dd90ab9cfb68ff114481b11f3068e626244c536f7e3478d1b5f02f7cc",
+          "filename": "low/positive.zip",
+          "visit": "pilotmlowmp1",
+          "frequency_hz": 3.25,
+          "repetitions": 5,
+          "title": "Teaching Hall stand pilot-low +1"
+        },
+        "negative": {
+          "archive_id": "electrodes-6afd4adb4899ad7257cbd618",
+          "sha256": "6afd4adb4899ad7257cbd618b8cbaf11618dbf98fae484180bc95ebddfa3236c",
+          "filename": "low/negative.zip",
+          "visit": "pilotmlowmm1",
+          "frequency_hz": 3.25,
+          "repetitions": 5,
+          "title": "Teaching Hall stand pilot-low -1"
+        }
+      },
+      "block_transfers": {
+        "bridge-1": {
+          "matched_electric_thermal_codes": 5,
+          "electric_cycles": 5,
+          "z_obs_positive_ohm": 0.295024,
+          "z_obs_negative_ohm": 0.071044,
+          "z_therm_positive_ohm": 0.042284,
+          "z_therm_negative_ohm": -0.042201,
+          "h_raw_odd_ohm": 0.11199,
+          "h_thermoelectric_odd_ohm": 0.042242,
+          "h_corrected_odd_ohm": 0.069748,
+          "bz_abs_t": 0.240012,
+          "sufficient_pair": true
+        },
+        "bridge-2": {
+          "matched_electric_thermal_codes": 5,
+          "electric_cycles": 5,
+          "z_obs_positive_ohm": 0.294822,
+          "z_obs_negative_ohm": 0.070784,
+          "z_therm_positive_ohm": 0.042348,
+          "z_therm_negative_ohm": -0.042269,
+          "h_raw_odd_ohm": 0.112019,
+          "h_thermoelectric_odd_ohm": 0.042309,
+          "h_corrected_odd_ohm": 0.06971,
+          "bz_abs_t": 0.240022,
+          "sufficient_pair": true
+        }
+      },
+      "usable_blocks": [
+        "bridge-1",
+        "bridge-2"
+      ],
+      "h_raw_odd_ohm": 0.112005,
+      "h_thermoelectric_odd_ohm": 0.042276,
+      "h_corrected_odd_ohm": 0.069729,
+      "h_corrected_block_scatter_ohm": 2.7e-05,
+      "bz_abs_t": 0.240017,
+      "swapped_wiring_mean_z_ohm": 0.18297,
+      "frequency_hz": 3.25
+    },
+    "near": {
+      "mount": "near",
+      "angle_deg": -12.992,
+      "angle_code_median": -464.0,
+      "angle_observation_sd_deg": 0.0178,
+      "angle_system_bound_deg": 0.14,
+      "lock_min_code": 1740,
+      "lock_ok": true,
+      "edge_rows": 40,
+      "cells": {
+        "slot0/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2506,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1639
+        },
+        "slot0/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2493,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1621,
+          "edge_adc_max": 1638
+        },
+        "slot1/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2503,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1625,
+          "edge_adc_max": 1639
+        },
+        "slot1/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2497,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1636
+        },
+        "slot2/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2506,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1625,
+          "edge_adc_max": 1639
+        },
+        "slot2/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2495,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1635
+        },
+        "slot3/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2489,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1626,
+          "edge_adc_max": 1635
+        },
+        "slot3/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2503,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1622,
+          "edge_adc_max": 1638
+        }
+      },
+      "cycles_complete": true,
+      "cadence_hz_by_cell": {
+        "slot0/coil-1": 3.2506,
+        "slot0/coil1": 3.2493,
+        "slot1/coil-1": 3.2503,
+        "slot1/coil1": 3.2497,
+        "slot2/coil-1": 3.2506,
+        "slot2/coil1": 3.2495,
+        "slot3/coil-1": 3.2489,
+        "slot3/coil1": 3.2503
+      },
+      "cadence_ok": true,
+      "unsupported_edges": [],
+      "low_adc_edges": [],
+      "edge_status": "complete",
+      "thermal_rows": 40,
+      "thermal_supported_rows": 40,
+      "thermal_blank_or_unsupported_rows": 0,
+      "timing_max_abs_dt_ms": 1.08,
+      "timing_within_2ms": true,
+      "join_missing_rows": 0,
+      "inner_archives": {
+        "positive": {
+          "archive_id": "electrodes-eacec25aac24161d1715f02a",
+          "sha256": "eacec25aac24161d1715f02ad5f94e91b0e9913e58c297fbf023c24644fac7c8",
+          "filename": "near/positive.zip",
+          "visit": "pilotmnearmp1",
+          "frequency_hz": 3.25,
+          "repetitions": 5,
+          "title": "Teaching Hall stand pilot-near +1"
+        },
+        "negative": {
+          "archive_id": "electrodes-8e457d3bd6ce60e6ac60a052",
+          "sha256": "8e457d3bd6ce60e6ac60a05293dfcc74aa8a445303c63a26ab70731bdba126f1",
+          "filename": "near/negative.zip",
+          "visit": "pilotmnearmm1",
+          "frequency_hz": 3.25,
+          "repetitions": 5,
+          "title": "Teaching Hall stand pilot-near -1"
+        }
+      },
+      "block_transfers": {
+        "bridge-1": {
+          "matched_electric_thermal_codes": 5,
+          "electric_cycles": 5,
+          "z_obs_positive_ohm": 0.295054,
+          "z_obs_negative_ohm": 0.071068,
+          "z_therm_positive_ohm": 0.022295,
+          "z_therm_negative_ohm": -0.022294,
+          "h_raw_odd_ohm": 0.111993,
+          "h_thermoelectric_odd_ohm": 0.022294,
+          "h_corrected_odd_ohm": 0.089699,
+          "bz_abs_t": 0.24002,
+          "sufficient_pair": true
+        },
+        "bridge-2": {
+          "matched_electric_thermal_codes": 5,
+          "electric_cycles": 5,
+          "z_obs_positive_ohm": 0.295015,
+          "z_obs_negative_ohm": 0.071082,
+          "z_therm_positive_ohm": 0.022296,
+          "z_therm_negative_ohm": -0.022232,
+          "h_raw_odd_ohm": 0.111967,
+          "h_thermoelectric_odd_ohm": 0.022264,
+          "h_corrected_odd_ohm": 0.089703,
+          "bz_abs_t": 0.24001,
+          "sufficient_pair": true
+        }
+      },
+      "usable_blocks": [
+        "bridge-1",
+        "bridge-2"
+      ],
+      "h_raw_odd_ohm": 0.11198,
+      "h_thermoelectric_odd_ohm": 0.022279,
+      "h_corrected_odd_ohm": 0.089701,
+      "h_corrected_block_scatter_ohm": 3e-06,
+      "bz_abs_t": 0.240015,
+      "swapped_wiring_mean_z_ohm": 0.18283,
+      "frequency_hz": 3.25
+    },
+    "high": {
+      "mount": "high",
+      "angle_deg": 29.988,
+      "angle_code_median": 1071.0,
+      "angle_observation_sd_deg": 0.0188,
+      "angle_system_bound_deg": 0.14,
+      "lock_min_code": 1740,
+      "lock_ok": true,
+      "edge_rows": 40,
+      "cells": {
+        "slot0/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2499,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1621,
+          "edge_adc_max": 1632
+        },
+        "slot0/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2496,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1626,
+          "edge_adc_max": 1637
+        },
+        "slot1/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2493,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1621,
+          "edge_adc_max": 1638
+        },
+        "slot1/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2501,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1621,
+          "edge_adc_max": 1638
+        },
+        "slot2/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2492,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1622,
+          "edge_adc_max": 1636
+        },
+        "slot2/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2507,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1625,
+          "edge_adc_max": 1639
+        },
+        "slot3/coil-1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2502,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1621,
+          "edge_adc_max": 1635
+        },
+        "slot3/coil1": {
+          "edge_count": 5,
+          "cycles_complete": true,
+          "cadence_hz": 3.2491,
+          "supported": 5,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1628,
+          "edge_adc_max": 1639
+        }
+      },
+      "cycles_complete": true,
+      "cadence_hz_by_cell": {
+        "slot0/coil-1": 3.2499,
+        "slot0/coil1": 3.2496,
+        "slot1/coil-1": 3.2493,
+        "slot1/coil1": 3.2501,
+        "slot2/coil-1": 3.2492,
+        "slot2/coil1": 3.2507,
+        "slot3/coil-1": 3.2502,
+        "slot3/coil1": 3.2491
+      },
+      "cadence_ok": true,
+      "unsupported_edges": [],
+      "low_adc_edges": [],
+      "edge_status": "complete",
+      "thermal_rows": 40,
+      "thermal_supported_rows": 40,
+      "thermal_blank_or_unsupported_rows": 0,
+      "timing_max_abs_dt_ms": 1.08,
+      "timing_within_2ms": true,
+      "join_missing_rows": 0,
+      "inner_archives": {
+        "positive": {
+          "archive_id": "electrodes-3437d7c50691e6b48db2694e",
+          "sha256": "3437d7c50691e6b48db2694ea64fd377b54585cacfd802cd292ea594a06bba4c",
+          "filename": "high/positive.zip",
+          "visit": "pilotmhighmp1",
+          "frequency_hz": 3.25,
+          "repetitions": 5,
+          "title": "Teaching Hall stand pilot-high +1"
+        },
+        "negative": {
+          "archive_id": "electrodes-36160997b1336de6eef9148b",
+          "sha256": "36160997b1336de6eef9148b23618450c2b14b1830f525a444ebd0f05232df3e",
+          "filename": "high/negative.zip",
+          "visit": "pilotmhighmm1",
+          "frequency_hz": 3.25,
+          "repetitions": 5,
+          "title": "Teaching Hall stand pilot-high -1"
+        }
+      },
+      "block_transfers": {
+        "bridge-1": {
+          "matched_electric_thermal_codes": 5,
+          "electric_cycles": 5,
+          "z_obs_positive_ohm": 0.295032,
+          "z_obs_negative_ohm": 0.070899,
+          "z_therm_positive_ohm": 0.017422,
+          "z_therm_negative_ohm": -0.017343,
+          "h_raw_odd_ohm": 0.112067,
+          "h_thermoelectric_odd_ohm": 0.017382,
+          "h_corrected_odd_ohm": 0.094684,
+          "bz_abs_t": 0.24002,
+          "sufficient_pair": true
+        },
+        "bridge-2": {
+          "matched_electric_thermal_codes": 5,
+          "electric_cycles": 5,
+          "z_obs_positive_ohm": 0.294832,
+          "z_obs_negative_ohm": 0.070718,
+          "z_therm_positive_ohm": 0.017386,
+          "z_therm_negative_ohm": -0.017281,
+          "h_raw_odd_ohm": 0.112057,
+          "h_thermoelectric_odd_ohm": 0.017333,
+          "h_corrected_odd_ohm": 0.094724,
+          "bz_abs_t": 0.24003,
+          "sufficient_pair": true
+        }
+      },
+      "usable_blocks": [
+        "bridge-1",
+        "bridge-2"
+      ],
+      "h_raw_odd_ohm": 0.112062,
+      "h_thermoelectric_odd_ohm": 0.017358,
+      "h_corrected_odd_ohm": 0.094704,
+      "h_corrected_block_scatter_ohm": 2.8e-05,
+      "bz_abs_t": 0.240025,
+      "swapped_wiring_mean_z_ohm": 0.18289,
+      "frequency_hz": 3.25
+    },
+    "installed": {
+      "mount": "installed",
+      "angle_deg": 26.012,
+      "angle_code_median": 929.0,
+      "angle_observation_sd_deg": 0.0211,
+      "angle_system_bound_deg": 0.14,
+      "lock_min_code": 1740,
+      "lock_ok": true,
+      "edge_rows": 192,
+      "cells": {
+        "slot0/coil-1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 8.002,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1639
+        },
+        "slot0/coil1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 7.9985,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1639
+        },
+        "slot1/coil-1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 8.0002,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1621,
+          "edge_adc_max": 1639
+        },
+        "slot1/coil1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 8.0004,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1622,
+          "edge_adc_max": 1638
+        },
+        "slot2/coil-1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 8.0,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1639
+        },
+        "slot2/coil1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 7.9994,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1639
+        },
+        "slot3/coil-1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 8.002,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1639
+        },
+        "slot3/coil1": {
+          "edge_count": 24,
+          "cycles_complete": true,
+          "cadence_hz": 7.9962,
+          "supported": 24,
+          "unsupported": 0,
+          "supported_low_adc_lt_500": 0,
+          "edge_adc_min": 1620,
+          "edge_adc_max": 1638
+        }
+      },
+      "cycles_complete": true,
+      "cadence_hz_by_cell": {
+        "slot0/coil-1": 8.002,
+        "slot0/coil1": 7.9985,
+        "slot1/coil-1": 8.0002,
+        "slot1/coil1": 8.0004,
+        "slot2/coil-1": 8.0,
+        "slot2/coil1": 7.9994,
+        "slot3/coil-1": 8.002,
+        "slot3/coil1": 7.9962
+      },
+      "cadence_ok": true,
+      "unsupported_edges": [],
+      "low_adc_edges": [],
+      "edge_status": "complete",
+      "thermal_rows": 192,
+      "thermal_supported_rows": 192,
+      "thermal_blank_or_unsupported_rows": 0,
+      "timing_max_abs_dt_ms": 1.079,
+      "timing_within_2ms": true,
+      "join_missing_rows": 0,
+      "inner_archives": {
+        "positive": {
+          "archive_id": "electrodes-c91728fc971cd61bd3d191b9",
+          "sha256": "c91728fc971cd61bd3d191b9508be50ada7f5d4efcc30ac9fbe196c0879314f4",
+          "filename": "installed/positive.zip",
+          "visit": "pilotminstalledmp1",
+          "frequency_hz": 8.0,
+          "repetitions": 24,
+          "title": "Teaching Hall stand pilot-installed +1"
+        },
+        "negative": {
+          "archive_id": "electrodes-629e48b32c54fbbff4cfd5db",
+          "sha256": "629e48b32c54fbbff4cfd5db3117f912eea474f3a18f731e12085f276c0f9c93",
+          "filename": "installed/negative.zip",
+          "visit": "pilotminstalledmm1",
+          "frequency_hz": 8.0,
+          "repetitions": 24,
+          "title": "Teaching Hall stand pilot-installed -1"
+        }
+      },
+      "block_transfers": {
+        "bridge-1": {
+          "matched_electric_thermal_codes": 24,
+          "electric_cycles": 24,
+          "z_obs_positive_ohm": 0.294926,
+          "z_obs_negative_ohm": 0.07086,
+          "z_therm_positive_ohm": 0.015415,
+          "z_therm_negative_ohm": -0.015436,
+          "h_raw_odd_ohm": 0.112033,
+          "h_thermoelectric_odd_ohm": 0.015425,
+          "h_corrected_odd_ohm": 0.096607,
+          "bz_abs_t": 0.240022,
+          "sufficient_pair": true
+        },
+        "bridge-2": {
+          "matched_electric_thermal_codes": 24,
+          "electric_cycles": 24,
+          "z_obs_positive_ohm": 0.294943,
+          "z_obs_negative_ohm": 0.070844,
+          "z_therm_positive_ohm": 0.015573,
+          "z_therm_negative_ohm": -0.015365,
+          "h_raw_odd_ohm": 0.112049,
+          "h_thermoelectric_odd_ohm": 0.015469,
+          "h_corrected_odd_ohm": 0.09658,
+          "bz_abs_t": 0.240017,
+          "sufficient_pair": true
+        }
+      },
+      "usable_blocks": [
+        "bridge-1",
+        "bridge-2"
+      ],
+      "h_raw_odd_ohm": 0.112041,
+      "h_thermoelectric_odd_ohm": 0.015447,
+      "h_corrected_odd_ohm": 0.096593,
+      "h_corrected_block_scatter_ohm": 1.9e-05,
+      "bz_abs_t": 0.240019,
+      "swapped_wiring_mean_z_ohm": 0.18285,
+      "frequency_hz": 8.0
+    }
+  },
+  "coefficient": {
+    "lab_joint_fit": {
+      "K_omega_per_t": 0.40416587886749106,
+      "r_bx_over_bz": 0.22011019932712544,
+      "residual_sd_ohm": 2.819727161309657e-05,
+      "residuals_ohm": [
+        1.64e-05,
+        -2.14e-05,
+        8.2e-06
+      ],
+      "mounts_used": [
+        "low",
+        "near",
+        "high"
+      ],
+      "points": 3
+    },
+    "all_mounts_fit": {
+      "K_omega_per_t": 0.4042169694689526,
+      "r_bx_over_bz": 0.22033234287548442,
+      "residual_sd_ohm": 3.2024256519197706e-05,
+      "residuals_ohm": [
+        1.93e-05,
+        -2.79e-05,
+        -1.45e-05,
+        2.62e-05
+      ],
+      "mounts_used": [
+        "low",
+        "near",
+        "high",
+        "installed"
+      ],
+      "points": 4
+    },
+    "lab_conservative": {
+      "k_low": 0.4017,
+      "k_high": 0.4066,
+      "width": 0.0049,
+      "half_width": 0.0024,
+      "components": {
+        "angle_system_envelope": 0.00022,
+        "ruler_relative_1sigma": 0.00134,
+        "fit_residual_margin": 0.00012,
+        "block_scatter_margin": 0.00012
+      }
+    },
+    "mount_conservative": {
+      "k_low": 0.3877,
+      "k_high": 0.5295,
+      "width": 0.1417,
+      "r_frame": [
+        -0.3,
+        0.3
+      ],
+      "angle_system_bound_deg": 0.14,
+      "h_corrected_ohm": 0.096593,
+      "h_margin_ohm": 0.000673
+    }
+  },
+  "certificates": {
+    "lab_transfer": {
+      "use": "lab_transfer",
+      "label": "实验室量值传递窄界签发单",
+      "eligible": true,
+      "gates": {
+        "locked_angles": true,
+        "same_field_joint_check": true,
+        "at_least_two_tilt_sessions_with_matched_codes": true,
+        "timing_within_2ms": true,
+        "independent_thermal_reading": true,
+        "narrow_bound_lower_ge_0_31": true,
+        "narrow_bound_width_le_0_031": true
+      },
+      "coefficient_range_omega_t": [
+        0.4017,
+        0.4066
+      ],
+      "point_k_omega_t": 0.4042,
+      "fitted_r_bx_bz": 0.2201,
+      "mounts_used": [
+        "low",
+        "near",
+        "high"
+      ],
+      "tilt_sufficient_sessions": [
+        "low",
+        "near",
+        "high"
+      ],
+      "acquisition_span_s": 19.154,
+      "timing_max_dt_ms": 1.08
+    },
+    "mount_polarity": {
+      "use": "mount_polarity",
+      "label": "装机原位快换极性单",
+      "eligible": true,
+      "gates": {
+        "two_field_polarities": true,
+        "four_groups_times_24_cycles": true,
+        "all_receiver_edges_supported": true,
+        "no_supported_edge_below_adc_floor": true,
+        "cadence_7_8_to_8_2_hz": true,
+        "clamp_locked_above_500": true,
+        "timing_within_2ms": true,
+        "matched_electric_thermal_codes": true,
+        "intrinsic_coefficient_lower_ge_0_28": true
+      },
+      "coefficient_range_omega_t": [
+        0.3877,
+        0.5295
+      ],
+      "point_k_omega_t": 0.4042,
+      "installed_angle_deg": 26.012,
+      "acquisition_span_s": 29.75,
+      "timing_max_dt_ms": 1.079,
+      "edge_status": "complete",
+      "unsupported_edges": [],
+      "low_adc_edges": []
+    }
+  },
+  "selected_issuance": "mount_polarity",
+  "selected_label": "装机原位快换极性单",
+  "other_use_evidence_gap": {
+    "other_use": "lab_transfer",
+    "other_label": "实验室量值传递窄界签发单",
+    "missing_or_failed_gates": [],
+    "detail": "The corrected three-tilt narrow bound is also computable; the polarity issuance does not itself carry the lab traceability narrow-bound rights."
+  },
+  "rules": {
+    "angle_counts_deg": 0.028,
+    "angle_system_bound_deg": 0.14,
+    "rel_mon_per_code": 0.0007,
+    "rel_gate": 0.004,
+    "bx_ratio_bound": 0.3,
+    "lock_code_min": 500,
+    "edge_adc_floor": 500,
+    "time_match_ms": 2.0,
+    "min_matched_codes": 4,
+    "lab_k_low_gate": 0.31,
+    "lab_width_gate": 0.031,
+    "mount_k_low_gate": 0.28,
+    "fast_freq_range_hz": [
+      7.8,
+      8.2
+    ],
+    "fast_cycles": 24,
+    "fast_groups": 4,
+    "station_window_s": 235.0
+  },
+  "receipt_verdict": {
+    "verdict": "accept",
+    "verdict_label": "当次可接",
+    "reject_findings": [],
+    "supplement_findings": [],
+    "evidence_gaps": [],
+    "acceptance_basis": "remaining matched electric+thermal records fix the corrected coefficient and all reception/lock/same-field rules pass",
+    "signed_use_gate": {
+      "use": "mount_polarity",
+      "eligible": true,
+      "gates": {
+        "two_field_polarities": true,
+        "four_groups_times_24_cycles": true,
+        "all_receiver_edges_supported": true,
+        "no_supported_edge_below_adc_floor": true,
+        "cadence_7_8_to_8_2_hz": true,
+        "clamp_locked_above_500": true,
+        "timing_within_2ms": true,
+        "matched_electric_thermal_codes": true,
+        "intrinsic_coefficient_lower_ge_0_28": true
+      }
+    }
+  }
+}

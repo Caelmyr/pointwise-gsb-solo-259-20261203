@@ -107,6 +107,31 @@ def create_app(data_root=None):
         archive,duplicate=repository.ingest(name+'.zip',sample_data(name))
         return jsonify({'original':archive_description(archive),'already_retained':duplicate}),200 if duplicate else 201
 
+    @application.get('/api/hall/packages')
+    def hall_packages():
+        return jsonify({'hall_packages':repository.known_hall()})
+
+    @application.post('/api/hall/packages')
+    def import_hall_package():
+        upload=request.files.get('package')
+        if upload is None or not upload.filename:
+            raise InputError('Choose a hall-transfer outer ZIP (pilot-fixture or receipts-C*.zip).')
+        raw=upload.stream.read(MAX_CAPTURE+1)
+        descriptor=repository.ingest_hall_package(upload.filename,raw)
+        return jsonify({'hall_package':descriptor}),200 if descriptor['already_retained'] else 201
+
+    @application.post('/api/hall/evaluate')
+    def evaluate_hall():
+        upload=request.files.get('package')
+        if upload is None or not upload.filename:
+            raise InputError('Choose a hall-transfer outer ZIP.')
+        raw=upload.stream.read(MAX_CAPTURE+1)
+        signed=request.form.get('signed_use') or None
+        def compute():
+            from .hall_handover import evaluate_bytes
+            return evaluate_bytes(raw,upload.filename,signed)
+        return under_workload(compute)
+
     @application.get('/api/originals/<token>')
     def read_original(token):
         return jsonify(archive_description(repository.archive(token)))

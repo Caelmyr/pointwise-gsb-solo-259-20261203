@@ -45,6 +45,8 @@ TOOLS=(
          ('band','shot','repeat','component'),None,('voltage_adc','current_adc')),
     Tool('transfer','Complex transfer','Use simultaneous current and pickup to read complex electrical transfer.',
          ('band','shot'),None,()),
+    Tool('hall-handover','Fixture handover · 检具交接单','Thermoelectric-corrected transverse Hall response with lock-angle, same-field, reception-cadence and three-way receipt decisions for a hall-transfer outer package.',
+         ('hall_sha256','signed_use'),None,()),
     Tool('reciprocity','Reciprocity','Compare genuinely reversed, separately recorded four-terminal connections.',
          ('band',),None,()),
     Tool('chamber','Chamber field','Solve finite electrode potentials and current density against the physical survey.',
@@ -323,15 +325,34 @@ def run(repository,raw):
     request=Request.read(raw)
     primary=repository.archive(request.primary)
     secondary=None if request.secondary is None else repository.archive(request.secondary)
-    computed=DISPATCH[request.tool.id](primary,request.settings,secondary)
+    if request.tool.id=='hall-handover':
+        from .hall_handover import evaluate_bytes
+        hall_sha=request.settings.get('hall_sha256')
+        if not isinstance(hall_sha,str) or not hall_sha:
+            raise InputError('Choose a retained hall-transfer package for the handover sheet.')
+        filename,package_raw=repository.hall_package(hall_sha)
+        computed=evaluate_bytes(package_raw,filename,request.settings.get('signed_use') or None)
+    else:
+        computed=DISPATCH[request.tool.id](primary,request.settings,secondary)
     computed['method_id']=request.tool.id
     computed['method_label']=request.tool.label
+    hall_evidence=None
+    if request.tool.id=='hall-handover':
+        inner={}
+        for mount,session in computed.get('sessions',{}).items():
+            for polarity,info in session.get('inner_archives',{}).items():
+                inner[f'{mount}/{polarity}.zip']={'archive_id':info['archive_id'],'sha256':info['sha256']}
+        hall_evidence={'sha256':request.settings.get('hall_sha256'),
+                       'signed_use':request.settings.get('signed_use') or 'auto',
+                       'inner_archives':inner,
+                       'selected_issuance':computed.get('selected_issuance'),
+                       'receipt_verdict':computed.get('receipt_verdict',{}).get('verdict')}
     computed['original_evidence']={
         'primary':{'archive_id':primary.id,'sha256':primary.sha256,'geometry_sha256':primary.geometry_hash,
                    'native_visit':primary.visit,'provenance':primary.kind},
         'secondary':None if secondary is None else {'archive_id':secondary.id,'sha256':secondary.sha256,
                     'geometry_sha256':secondary.geometry_hash,'native_visit':secondary.visit,'provenance':secondary.kind},
-    }
+        'hall_package':hall_evidence}
     if request.tool.id in ('absolute','differential','spectral','return','reach','source-check','prior-check','contact-impact'):
         computed['survey_overlay']=survey_overlay(primary)
     return repository.calculated(request.contents,computed)

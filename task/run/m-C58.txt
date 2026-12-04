@@ -1,0 +1,81 @@
+
+================ receipts-C58 ================
+  tilt relative: [('low', 1720, '1'), ('near', 1722, '1'), ('high', 1722, '1')]
+    max |diff| codes=2 -> ratio bound 0.00140 (gate 0.004)
+  clock gates: 12 events, settled=4, unsettled=8
+  -- low --
+    mount rows=46 edges=40 angle_med=-33.012° clamp={'19': 5, '1740': 41} scans=['0ca8fbd8156c', '1883c9fdd3cf']
+      slot0/coil-1: n=5 cyc=(0, 4, 5) adc=[1627,1638] sup=5 freq=3.2493
+      slot0/coil1: n=5 cyc=(0, 4, 5) adc=[1621,1638] sup=5 freq=3.2509
+      slot1/coil-1: n=5 cyc=(0, 4, 5) adc=[1620,1635] sup=5 freq=3.2493
+      slot1/coil1: n=5 cyc=(0, 4, 5) adc=[1624,1639] sup=5 freq=3.2513
+      slot2/coil-1: n=5 cyc=(0, 4, 5) adc=[1620,1631] sup=5 freq=3.25
+      slot2/coil1: n=5 cyc=(0, 4, 5) adc=[1626,1639] sup=5 freq=3.2504
+      slot3/coil-1: n=5 cyc=(0, 4, 5) adc=[1623,1635] sup=5 freq=3.2505
+      slot3/coil1: n=5 cyc=(0, 4, 5) adc=[1620,1636] sup=5 freq=3.25
+    thermal rows=40 support={'1': 40}
+      0ca8fbd8156c/bridge-1: n=5 nmsI=2081.8±8.3 Q=-113.2 fieldRel=12000.2 tzero={'71': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      0ca8fbd8156c/bridge-2: n=5 nmsI=-1936.6±4.9 Q=245.4 fieldRel=12000 tzero={'72': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      0ca8fbd8156c/bridge-3: n=5 nmsI=-1937.4±5.5 Q=270.4 fieldRel=12001 tzero={'73': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      0ca8fbd8156c/bridge-4: n=5 nmsI=2084.6±8.2 Q=-117.6 fieldRel=11999.4 tzero={'74': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      1883c9fdd3cf/bridge-1: n=5 nmsI=-1943.2±6.5 Q=262.2 fieldRel=-12001 tzero={'71': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      1883c9fdd3cf/bridge-2: n=5 nmsI=2084.4±4.8 Q=-118.4 fieldRel=-11999.4 tzero={'72': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      1883c9fdd3cf/bridge-3: n=5 nmsI=2094.8±11.3 Q=-114.4 fieldRel=-12000 tzero={'73': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      1883c9fdd3cf/bridge-4: n=5 nmsI=-1936.6±5.0 Q=266.4 fieldRel=-11999.2 tzero={'74': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+  -- near --
+    mount rows=46 edges=40 angle_med=-12.992° clamp={'19': 5, '1740': 41} scans=['d13ba8b27ac2', 'd230f088eca7']
+      slot0/coil-1: n=5 cyc=(0, 4, 5) adc=[1620,1638] sup=5 freq=3.2492
+      slot0/coil1: n=5 cyc=(0, 4, 5) adc=[1625,1639] sup=5 freq=3.2507
+      slot1/coil-1: n=5 cyc=(0, 4, 5) adc=[1622,1639] sup=5 freq=3.2501
+      slot1/coil1: n=5 cyc=(0, 4, 5) adc=[1628,1636] sup=5 freq=3.2492
+      slot2/coil-1: n=5 cyc=(0, 4, 5) adc=[1622,1636] sup=5 freq=3.2507
+      slot2/coil1: n=5 cyc=(0, 4, 5) adc=[1632,1637] sup=5 freq=3.2501
+      slot3/coil-1: n=5 cyc=(0, 4, 5) adc=[1620,1639] sup=5 freq=3.2506
+      slot3/coil1: n=5 cyc=(0, 4, 5) adc=[1623,1631] sup=5 freq=3.2496
+    thermal rows=40 support={'1': 40}
+      d13ba8b27ac2/bridge-1: n=5 nmsI=-990.8±8.1 Q=260.0 fieldRel=-12000.8 tzero={'71': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      d13ba8b27ac2/bridge-2: n=5 nmsI=1129.4±7.0 Q=-131.8 fieldRel=-11999.8 tzero={'72': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      d13ba8b27ac2/bridge-3: n=5 nmsI=1139.8±4.3 Q=-102.8 fieldRel=-12000.4 tzero={'73': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      d13ba8b27ac2/bridge-4: n=5 nmsI=-992.0±3.4 Q=263.6 fieldRel=-12001.2 tzero={'74': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      d230f088eca7/bridge-1: n=5 nmsI=1129.6±9.0 Q=-123.2 fieldRel=12000.2 tzero={'71': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      d230f088eca7/bridge-2: n=5 nmsI=-991.0±4.7 Q=265.8 fieldRel=11999 tzero={'72': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      d230f088eca7/bridge-3: n=5 nmsI=-993.4±4.2 Q=240.0 fieldRel=12000.2 tzero={'73': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      d230f088eca7/bridge-4: n=5 nmsI=1141.4±6.3 Q=-115.2 fieldRel=11999.4 tzero={'74': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+  -- high --
+    mount rows=46 edges=40 angle_med=29.988° clamp={'19': 5, '1740': 41} scans=['438b7460e36a', 'b821b5558ad3']
+      slot0/coil-1: n=5 cyc=(0, 4, 5) adc=[1623,1639] sup=5 freq=3.2496
+      slot0/coil1: n=5 cyc=(0, 4, 5) adc=[1623,1636] sup=5 freq=3.2506
+      slot1/coil-1: n=5 cyc=(0, 4, 5) adc=[1623,1639] sup=5 freq=3.251
+      slot1/coil1: n=5 cyc=(0, 4, 5) adc=[1621,1636] sup=5 freq=3.2501
+      slot2/coil-1: n=5 cyc=(0, 4, 5) adc=[1622,1638] sup=5 freq=3.2494
+      slot2/coil1: n=5 cyc=(0, 4, 5) adc=[1621,1632] sup=5 freq=3.2499
+      slot3/coil-1: n=5 cyc=(0, 4, 5) adc=[1620,1623] sup=5 freq=3.2497
+      slot3/coil1: n=5 cyc=(0, 4, 5) adc=[1628,1636] sup=5 freq=3.2496
+    thermal rows=40 support={'1': 40}
+      438b7460e36a/bridge-1: n=5 nmsI=-756.8±7.8 Q=253.8 fieldRel=-12000.2 tzero={'71': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      438b7460e36a/bridge-2: n=5 nmsI=894.4±4.6 Q=-122.6 fieldRel=-12000 tzero={'72': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      438b7460e36a/bridge-3: n=5 nmsI=899.8±4.3 Q=-117.2 fieldRel=-11999.6 tzero={'73': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      438b7460e36a/bridge-4: n=5 nmsI=-748.0±3.6 Q=267.2 fieldRel=-11999.6 tzero={'74': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      b821b5558ad3/bridge-1: n=5 nmsI=894.8±4.3 Q=-123.6 fieldRel=12000.4 tzero={'71': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      b821b5558ad3/bridge-2: n=5 nmsI=-749.6±8.0 Q=259.8 fieldRel=11999.2 tzero={'72': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      b821b5558ad3/bridge-3: n=5 nmsI=-749.0±6.0 Q=261.4 fieldRel=12000.6 tzero={'73': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+      b821b5558ad3/bridge-4: n=5 nmsI=901.4±6.0 Q=-112.4 fieldRel=12001.6 tzero={'74': 5} unsup=0 slots=['0', '1', '2', '3', '4']
+  -- installed --
+    mount rows=194 edges=192 angle_med=26.012° clamp={'1740': 194} scans=['043c40188c4f', '8bdd7aea87a1']
+      slot0/coil-1: n=24 cyc=(0, 23, 24) adc=[1620,1639] sup=24 freq=7.9999
+      slot0/coil1: n=24 cyc=(0, 23, 24) adc=[1620,1639] sup=24 freq=8.0003
+      slot1/coil-1: n=24 cyc=(0, 23, 24) adc=[1621,1639] sup=24 freq=7.9987
+      slot1/coil1: n=24 cyc=(0, 23, 24) adc=[1620,1638] sup=24 freq=7.9999
+      slot2/coil-1: n=24 cyc=(0, 23, 24) adc=[1620,1639] sup=23 freq=8.0005 UNSUP=1[('12', '525.25012087', '', '0')]
+      slot2/coil1: n=24 cyc=(0, 23, 24) adc=[1620,1639] sup=24 freq=7.9998
+      slot3/coil-1: n=24 cyc=(0, 23, 24) adc=[1621,1638] sup=24 freq=7.9999
+      slot3/coil1: n=24 cyc=(0, 23, 24) adc=[1620,1639] sup=24 freq=7.999
+    thermal rows=192 support={'1': 192}
+      043c40188c4f/bridge-1: n=24 nmsI=807.1±20.2 Q=-124.1 fieldRel=11999.7 tzero={'71': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
+      043c40188c4f/bridge-2: n=24 nmsI=-656.9±17.5 Q=260.8 fieldRel=12000.2 tzero={'72': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
+      043c40188c4f/bridge-3: n=24 nmsI=-666.1±16.5 Q=262.0 fieldRel=12000.1 tzero={'73': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
+      043c40188c4f/bridge-4: n=24 nmsI=804.7±19.6 Q=-112.3 fieldRel=12000.1 tzero={'74': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
+      8bdd7aea87a1/bridge-1: n=24 nmsI=-668.4±16.4 Q=258.8 fieldRel=-11999.9 tzero={'71': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
+      8bdd7aea87a1/bridge-2: n=24 nmsI=804.8±19.5 Q=-116.1 fieldRel=-12000.3 tzero={'72': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
+      8bdd7aea87a1/bridge-3: n=24 nmsI=802.2±16.3 Q=-118.0 fieldRel=-12000.2 tzero={'73': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
+      8bdd7aea87a1/bridge-4: n=24 nmsI=-662.8±20.0 Q=266.1 fieldRel=-12000 tzero={'74': 24} unsup=0 slots=['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '3', '4', '5', '6', '7', '8', '9']
